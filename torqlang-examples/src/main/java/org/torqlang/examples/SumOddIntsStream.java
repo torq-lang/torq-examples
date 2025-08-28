@@ -1,0 +1,83 @@
+/*
+ * Copyright (c) 2024 Torqware LLC. All rights reserved.
+ *
+ * You should have received a copy of the Torq Lang License v1.0 along with this program.
+ * If not, see <http://torq-lang.github.io/licensing/torq-lang-license-v1_0>.
+ */
+
+package org.torqlang.examples;
+
+import org.torqlang.klvm.CompleteRec;
+import org.torqlang.klvm.Int32;
+import org.torqlang.klvm.Rec;
+import org.torqlang.klvm.Str;
+import org.torqlang.local.*;
+
+import java.util.concurrent.TimeUnit;
+
+public final class SumOddIntsStream {
+
+    public static final String SOURCE = """
+        actor SumOddIntsStream() in
+            import torq.lang.{Cell, Stream, ValueIter}
+            import examples.IntPublisher
+            handle ask 'sum'#{'first': first, 'last': last} in
+                var sum = new Cell(0)
+                var int_publisher = spawn(new IntPublisher(first, last, 1))
+                var int_stream = new Stream(int_publisher, 'request'#{'count': 3})
+                for i in new ValueIter(int_stream) do
+                    if i % 2 != 0 then sum := @sum + i end
+                end
+                @sum
+            end
+        end""";
+
+    public static void main(String[] args) throws Exception {
+        BenchTools.performWithErrorCheck(new SumOddIntsStream()::perform);
+        System.exit(0);
+    }
+
+    public final void perform() throws Exception {
+
+        ActorSystem system = ActorSystem.builder()
+            .addDefaultPackages()
+            .addPackage("examples", IntPublisherMod.singleton().exports())
+            .build();
+
+        ActorRef actorRef = Actor.builder()
+            .setSystem(system)
+            .spawn(SOURCE)
+            .actorRef();
+
+        // 1 + 3 + 5 + 7 + 9 = 25
+        Object expected = Int32.of(25);
+        CompleteRec message = Rec.completeRecBuilder()
+            .setLabel(Str.of("sum"))
+            .addField(Str.of("first"), Int32.I32_1)
+            .addField(Str.of("last"), Int32.of(10))
+            .build();
+        Object response = RequestClient.builder()
+            .setAddress(Address.create("SumOddIntsClient"))
+            .send(actorRef, message)
+            .awaitResponse(100, TimeUnit.MILLISECONDS);
+        if (!response.equals(expected)) {
+            throw new IllegalStateException("Request failed: " + response);
+        }
+
+        // 1 + 3 + 5 + 7 + 9 + 11 = 36
+        expected = Int32.of(36);
+        message = Rec.completeRecBuilder()
+            .setLabel(Str.of("sum"))
+            .addField(Str.of("first"), Int32.I32_1)
+            .addField(Str.of("last"), Int32.of(11))
+            .build();
+        response = RequestClient.builder()
+            .setAddress(Address.create("SumOddIntsClient"))
+            .send(actorRef, message)
+            .awaitResponse(100, TimeUnit.MILLISECONDS);
+        if (!response.equals(expected)) {
+            throw new IllegalStateException("Request failed: " + response);
+        }
+    }
+
+}
