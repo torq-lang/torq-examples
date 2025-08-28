@@ -34,7 +34,7 @@
         <repository>
             <id>github</id>
             <name>GitHub Torq Examples Packages</name>
-            <url>https://maven.pkg.github.com/torq-lang/torq-jv</url>
+            <url>https://maven.pkg.github.com/torq-lang/torq-examples</url>
         </repository>
     </distributionManagement>
 
