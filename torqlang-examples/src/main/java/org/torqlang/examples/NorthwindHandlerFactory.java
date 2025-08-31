@@ -21,8 +21,7 @@ import org.torqlang.util.*;
 
 import java.util.List;
 
-import static org.torqlang.examples.NorthwindLibraryBroker.EXAMPLES_TORQSRC_ROOT;
-import static org.torqlang.examples.NorthwindLibraryBroker.NORTHWIND;
+import static org.torqlang.examples.NorthwindLibraryBroker.NORTHWIND_PACKAGE;
 
 /*
  * TODO:
@@ -114,7 +113,7 @@ public final class NorthwindHandlerFactory {
             .setContextProvider(NorthwindHandlerFactory::emptyContextProvider)
             .build();
         SourceString customersHandlerSource = sourceBroker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "CustomersHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "CustomersHandler.torq"))
         );
         ActorImage customersHandlerImage = Actor.builder()
             .setSystem(system)
@@ -134,7 +133,7 @@ public final class NorthwindHandlerFactory {
             .setContextProvider(NorthwindHandlerFactory::emptyContextProvider)
             .build();
         SourceString employeesHandlerSource = sourceBroker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "EmployeesHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "EmployeesHandler.torq"))
         );
         ActorImage employeesHandlerImage = Actor.builder()
             .setSystem(system)
@@ -159,7 +158,7 @@ public final class NorthwindHandlerFactory {
             .setContextProvider(NorthwindHandlerFactory::emptyContextProvider)
             .build();
         SourceString ordersHandlerSource = sourceBroker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "OrdersHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "OrdersHandler.torq"))
         );
         ActorImage ordersHandlerImage = Actor.builder()
             .setSystem(system)
@@ -179,7 +178,7 @@ public final class NorthwindHandlerFactory {
             .setContextProvider(NorthwindHandlerFactory::emptyContextProvider)
             .build();
         SourceString productsHandlerSource = sourceBroker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "ProductsHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "ProductsHandler.torq"))
         );
         ActorImage productsHandlerImage = Actor.builder()
             .setSystem(system)
@@ -199,7 +198,7 @@ public final class NorthwindHandlerFactory {
             .setContextProvider(NorthwindHandlerFactory::emptyContextProvider)
             .build();
         SourceString suppliersHandlerSource = sourceBroker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "SuppliersHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "SuppliersHandler.torq"))
         );
         ActorImage suppliersHandlerImage = Actor.builder()
             .setSystem(system)

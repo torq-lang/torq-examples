@@ -8,8 +8,7 @@ module org.torqlang.examples {
 
     requires org.eclipse.jetty.server;
 
-    opens org.torqlang.examples.data.northwind;
-    opens org.torqlang.examples.torqsrc.northwind;
+    opens org.torqlang.examples.northwind;
 
     exports org.torqlang.examples;
 }

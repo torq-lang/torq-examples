@@ -1,4 +1,4 @@
-package northwind
+package org.torqlang.examples.northwind
 
 import torq.util.Message
 
@@ -30,7 +30,7 @@ actor ProductsApiHandler() implements ProductsApi in
 
     import torq.lang.{Int64, Rec, ValueIter}
     import torq.util.{ArrayList, LocalDate}
-    import northwind.NorthwindDb
+    import org.torqlang.examples.northwind.NorthwindDb
 
     meta#{'export': true}
     handle ask 'GET'#{'headers': headers, 'path': ['products'], 'query': query, 'context': context, ...} ->

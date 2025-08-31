@@ -3,7 +3,7 @@ actor EmployeesHandler() in
 
     import torq.lang.{Int64, Rec, ValueIter}
     import torq.util.{ArrayList, LocalDate}
-    import northwind.NorthwindDb
+    import org.torqlang.examples.northwind.NorthwindDb
 
     handle ask 'GET'#{'headers': headers, 'path': ['employees'], 'query': query, 'context': context} -> Array[Employee] in
         var northwind_db = spawn(new NorthwindDb())

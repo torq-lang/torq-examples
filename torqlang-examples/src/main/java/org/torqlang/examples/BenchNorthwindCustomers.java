@@ -13,11 +13,13 @@ import org.torqlang.klvm.CompleteTuple;
 import org.torqlang.klvm.Rec;
 import org.torqlang.klvm.Str;
 import org.torqlang.local.*;
-import org.torqlang.util.*;
+import org.torqlang.util.FileName;
+import org.torqlang.util.FileType;
+import org.torqlang.util.SourceFile;
+import org.torqlang.util.SourceFileBroker;
 
 import static org.torqlang.examples.BenchTools.printTimingResults;
-import static org.torqlang.examples.NorthwindLibraryBroker.EXAMPLES_TORQSRC_ROOT;
-import static org.torqlang.examples.NorthwindLibraryBroker.NORTHWIND;
+import static org.torqlang.examples.NorthwindLibraryBroker.NORTHWIND_PACKAGE;
 
 /*
  * java -XX:+UseZGC -p ~/.torq/lib -m org.torqlang.examples/org.torqlang.examples.BenchNorthwindCustomers
@@ -29,6 +31,7 @@ public final class BenchNorthwindCustomers {
     private static final CompleteTuple CUSTOMERS_PATH = Rec.completeTupleBuilder()
         .addValue(Str.of("customers"))
         .build();
+
     private static final CompleteRec GET_CUSTOMERS = Rec.completeRecBuilder()
         .setLabel(Str.of("GET"))
         .addField(Str.of("headers"), Rec.completeRecBuilder().build())
@@ -55,7 +58,7 @@ public final class BenchNorthwindCustomers {
             .build();
         SourceFileBroker broker = NorthwindLibraryBroker.actorsBroker();
         SourceFile customersHandlerSource = broker.source(
-            SourceFileBroker.append(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, NORTHWIND), new FileName(FileType.SOURCE, "CustomersHandler.torq"))
+            SourceFileBroker.append(NORTHWIND_PACKAGE, new FileName(FileType.SOURCE, "CustomersHandler.torq"))
         );
         ActorImage actorImage = Actor.builder()
             .setSystem(system)

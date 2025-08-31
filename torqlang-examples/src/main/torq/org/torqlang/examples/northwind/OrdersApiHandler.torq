@@ -1,11 +1,8 @@
-package northwind
+package org.torqlang.examples.northwind
 
 import torq.util.Message
 
-import northwind.Customer
-import northwind.Employee
-import northwind.Product
-import northwind.Supplier
+import org.torqlang.examples.northwind.{Customer, Employee, Product, Supplier}
 
 meta#{'export': true}
 type Order = {
@@ -68,7 +65,7 @@ meta#{'export': true, 'stereotype': 'api'}
 actor OrdersApiHandler() implements OrdersApi in
     import torq.lang.{Int64, Rec, ValueIter}
     import torq.util.{ArrayList, LocalDate}
-    import northwind.NorthwindDb
+    import org.torqlang.examples.northwind.NorthwindDb
 
     meta#{'export': true, 'response-codes': {'Array[OrderWithCustomerAndEmployee]': 200, 'Message': 400}}
     handle ask 'GET'#{'headers': headers, 'path': ['orders'], 'query': query, 'context': context, ...} ->

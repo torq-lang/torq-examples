@@ -1,6 +1,6 @@
-package northwind
+package org.torqlang.examples.northwind
 
-import northwind.{Customer, Employee, Order, Product, Supplier}
+import org.torqlang.examples.northwind.{Customer, Employee, Order, Product, Supplier}
 
 meta#{'export': true, 'native': 'org.torqlang.examples.NorthwindDbMod'}
 protocol NorthwindDb = {

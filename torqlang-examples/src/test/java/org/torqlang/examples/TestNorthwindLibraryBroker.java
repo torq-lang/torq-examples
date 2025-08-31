@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.torqlang.examples.NorthwindLibraryBroker.EXAMPLES_TORQSRC_ROOT;
 
 public class TestNorthwindLibraryBroker {
 
@@ -24,13 +23,31 @@ public class TestNorthwindLibraryBroker {
 
         assertEquals(1, broker.roots().size());
 
-        List<FileName> content = broker.list(EXAMPLES_TORQSRC_ROOT);
+        List<FileName> content = broker.list(List.of());
+        assertNotNull(content);
+        assertEquals(1, content.size());
+        FileName org = content.get(0);
+        assertEquals(new FileName(FileType.FOLDER, "org"), org);
+
+        content = broker.list(List.of(org));
+        assertNotNull(content);
+        assertEquals(1, content.size());
+        FileName torqlang = content.get(0);
+        assertEquals(new FileName(FileType.FOLDER, "torqlang"), torqlang);
+
+        content = broker.list(List.of(org, torqlang));
+        assertNotNull(content);
+        assertEquals(1, content.size());
+        FileName examples = content.get(0);
+        assertEquals(new FileName(FileType.FOLDER, "examples"), examples);
+
+        content = broker.list(List.of(org, torqlang, examples));
         assertNotNull(content);
         assertEquals(1, content.size());
         FileName northwind = content.get(0);
         assertEquals(new FileName(FileType.FOLDER, "northwind"), northwind);
 
-        content = broker.list(SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, northwind));
+        content = broker.list(List.of(org, torqlang, examples, northwind));
         assertNotNull(content);
         assertEquals(6, content.size());
         assertTrue(content.contains(new FileName(FileType.SOURCE, "CustomersApiHandler.torq")));
@@ -40,7 +57,7 @@ public class TestNorthwindLibraryBroker {
         assertTrue(content.contains(new FileName(FileType.SOURCE, "ProductsApiHandler.torq")));
         assertTrue(content.contains(new FileName(FileType.SOURCE, "SuppliersApiHandler.torq")));
 
-        List<FileName> northwindRoot = SourceFileBroker.append(EXAMPLES_TORQSRC_ROOT, northwind);
+        List<FileName> northwindRoot = List.of(org, torqlang, examples, northwind);
 
         SourceString customersHandler = broker.source(SourceFileBroker.append(northwindRoot, new FileName(FileType.SOURCE, "CustomersHandler.torq")));
         assertNotNull(customersHandler);

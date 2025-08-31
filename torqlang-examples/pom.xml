@@ -80,6 +80,16 @@
                 </executions>
             </plugin>
         </plugins>
+        <resources>
+            <!-- Include default resources -->
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Add torq folder contents to root -->
+            <resource>
+                <directory>src/main/torq</directory>
+            </resource>
+        </resources>
     </build>
 
 </project>
