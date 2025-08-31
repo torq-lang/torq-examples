@@ -12,9 +12,7 @@ import org.torqlang.local.ConsoleLogger;
 import org.torqlang.server.EchoHandler;
 import org.torqlang.server.LocalServer;
 import org.torqlang.server.ServerProps;
-import org.torqlang.util.ErrorWithSourceSpan;
-import org.torqlang.util.GetArg;
-import org.torqlang.util.GetStackTrace;
+import org.torqlang.util.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -60,6 +58,8 @@ public final class NorthwindServer {
 
 //        DebuggerSetting.set(new DefaultDebugger());
 //        DebuggerSetting.get().addRecognizer((actorRef -> actorRef.address().path().equals("customers")));
+
+        LoggerTools.setLoggingLevel(MessageLevel.TRACE);
 
         ConsoleLogger.SINGLETON.info("Process ID: " + ProcessHandle.current().pid());
         ConsoleLogger.SINGLETON.info("System executor: " + ActorSystem.defaultExecutor());

@@ -9,6 +9,7 @@ package org.torqlang.examples;
 
 import org.torqlang.klvm.FailedValue;
 import org.torqlang.local.*;
+import org.torqlang.util.Logger;
 
 import java.io.IOException;
 import java.util.concurrent.Executor;
