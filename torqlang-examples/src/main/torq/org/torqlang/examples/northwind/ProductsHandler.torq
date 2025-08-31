@@ -1,4 +1,6 @@
 
+// DEPRECATED -- WILL BE SOON DELETED
+
 actor ProductsHandler() in
 
     import torq.lang.{Int64, Rec, ValueIter}

@@ -1,4 +1,6 @@
 
+// DEPRECATED -- WILL BE SOON DELETED
+
 actor OrdersHandler() in
 
     // TODO: change `shipping_fee` in JSON files to be a decimal string
