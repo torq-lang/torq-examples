@@ -23,7 +23,7 @@ import static org.torqlang.examples.NorthwindFiles.*;
  */
 public class NorthwindWriter extends NorthwindAccessor {
 
-    NorthwindWriter(int id,
+    NorthwindWriter(int affinityId,
                     Address address,
                     Mailbox mailbox,
                     Executor executor,
@@ -31,16 +31,16 @@ public class NorthwindWriter extends NorthwindAccessor {
                     NorthwindCache cache,
                     int latencyInNanos)
     {
-        super(id, address, mailbox, executor, logger, cache, latencyInNanos);
+        super(affinityId, address, mailbox, executor, logger, cache, latencyInNanos);
     }
 
-    NorthwindWriter(int id,
+    NorthwindWriter(int affinityId,
                     Address address,
                     ActorSystem system,
                     NorthwindCache cache,
                     int latencyInNanos)
     {
-        this(id, address, system.createMailbox(), system.executor(), system.createLogger(), cache, latencyInNanos);
+        this(affinityId, address, system.createMailbox(), system.executor(), system.createLogger(), cache, latencyInNanos);
     }
 
     @Override

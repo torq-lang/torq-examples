@@ -19,7 +19,7 @@ public abstract class NorthwindAccessor extends AbstractActor {
     private final NorthwindCache cache;
     private final int latencyInNanos;
 
-    protected NorthwindAccessor(int id,
+    protected NorthwindAccessor(int affinityId,
                                 Address address,
                                 Mailbox mailbox,
                                 Executor executor,
@@ -27,7 +27,7 @@ public abstract class NorthwindAccessor extends AbstractActor {
                                 NorthwindCache cache,
                                 int latencyInNanos)
     {
-        super(id, address, mailbox, executor, logger);
+        super(affinityId, address, mailbox, executor, logger);
         this.cache = cache;
         this.latencyInNanos = latencyInNanos;
     }

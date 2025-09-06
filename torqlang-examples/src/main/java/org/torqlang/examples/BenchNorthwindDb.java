@@ -15,8 +15,8 @@ import java.util.Map;
 /*
  * Example data:
  *     Northwind example data must be copied from the project directory
- *     `src/main/resources/org/torqlang/examples/data/northwind/` to the local home directory
- *     `/home/USER/.torq/resources/org/torqlang/examples/data/northwind/`.
+ *     `src/main/resources/org/torqlang/examples/northwind/` to the local home directory
+ *     `/home/USER/.torq/resources/org/torqlang/examples/northwind/`.
  *
  * Run with all hardware threads:
  *     java -XX:+UseZGC -p ~/.torq/lib -m org.torqlang.examples/org.torqlang.examples.BenchNorthwindDb

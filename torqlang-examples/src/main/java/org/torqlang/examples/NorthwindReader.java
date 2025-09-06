@@ -30,7 +30,7 @@ import static org.torqlang.examples.NorthwindFiles.FILES_DIR;
  */
 public final class NorthwindReader extends NorthwindAccessor {
 
-    NorthwindReader(int id,
+    NorthwindReader(int affinityId,
                     Address address,
                     Mailbox mailbox,
                     Executor executor,
@@ -38,16 +38,16 @@ public final class NorthwindReader extends NorthwindAccessor {
                     NorthwindCache cache,
                     int latencyInNanos)
     {
-        super(id, address, mailbox, executor, logger, cache, latencyInNanos);
+        super(affinityId, address, mailbox, executor, logger, cache, latencyInNanos);
     }
 
-    NorthwindReader(int id,
+    NorthwindReader(int affinityId,
                     Address address,
                     ActorSystem system,
                     NorthwindCache cache,
                     int latencyInNanos)
     {
-        this(id, address, system.createMailbox(), system.executor(), system.createLogger(), cache, latencyInNanos);
+        this(affinityId, address, system.createMailbox(), system.executor(), system.createLogger(), cache, latencyInNanos);
     }
 
     @Override
