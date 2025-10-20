@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
-  ~ Copyright (c) 2024 Torqware LLC. All rights reserved.
+  ~ Copyright (c) 2025 Torqware LLC. All rights reserved.
   ~
   ~ You should have received a copy of the Torq Lang License v1.0 along with this program.
   ~ If not, see <http://torq-lang.github.io/licensing/torq-lang-license-v1_0>.
@@ -16,43 +16,68 @@
     <parent>
         <groupId>org.torqlang</groupId>
         <artifactId>torq-examples</artifactId>
-        <version>1.0-rc1</version>
+        <version>1.0</version>
     </parent>
-
     <artifactId>torqlang-examples</artifactId>
+    <packaging>jar</packaging>
+
+    <properties>
+        <!-- Change to latest Jetty 12.0.28 -->
+        <jetty.version>12.0.12</jetty.version>
+    </properties>
+
+    <name>Torq Examples - Main</name>
+    <description>Torq examples main module.</description>
+    <url>https://torq-lang.github.io/welcome.html</url>
+
+    <licenses>
+        <license>
+            <name>Torq Lang License v1.0</name>
+            <url>https://torq-lang.github.io/licensing/torq-lang-license-v1_0.html</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Glenn Osborne</name>
+            <email>glenn@torqware.com</email>
+            <organization>Torqware LLC</organization>
+            <organizationUrl>https://torq-lang.github.io</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:git://github.com:torq-lang/torq-examples.git</connection>
+        <developerConnection>github.com:torq-lang/torq-examples.git</developerConnection>
+        <url>https://github.com/torq-lang/torq-examples/tree/main</url>
+    </scm>
 
     <dependencies>
-
         <dependency>
             <groupId>org.torqlang</groupId>
             <artifactId>torqlang-server</artifactId>
-            <version>1.0-rc1</version>
+            <version>${torq.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.torqlang</groupId>
             <artifactId>torqlang-local</artifactId>
-            <version>1.0-rc1</version>
+            <version>${torq.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.torqlang</groupId>
             <artifactId>torqlang-lang</artifactId>
-            <version>1.0-rc1</version>
+            <version>${torq.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.torqlang</groupId>
             <artifactId>torqlang-klvm</artifactId>
-            <version>1.0-rc1</version>
+            <version>${torq.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.torqlang</groupId>
             <artifactId>torqlang-util</artifactId>
-            <version>1.0-rc1</version>
+            <version>${torq.version}</version>
         </dependency>
-
     </dependencies>
 
     <build>

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Torqware LLC. All rights reserved.
+ * Copyright (c) 2025 Torqware LLC. All rights reserved.
  *
  * You should have received a copy of the Torq Lang License v1.0 along with this program.
  * If not, see <http://torq-lang.github.io/licensing/torq-lang-license-v1_0>.
@@ -71,8 +71,7 @@ public final class NorthwindServer {
 
         List<String> argsList = Arrays.asList(args);
 
-        String resourcesRoot = GetArg.getSingleFromEither(ServerProps.RESOURCES_SHORT_OPTION,
-            ServerProps.RESOURCES_LONG_OPTION, argsList);
+        String resourcesRoot = GetArg.getSingle(ServerProps.RESOURCES_LONG_OPTION, argsList);
         if (resourcesRoot == null) {
             resourcesRoot = System.getProperty("user.home") + "/.torq/resources";
         }
