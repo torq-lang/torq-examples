@@ -33,7 +33,7 @@ public final class NorthwindHandlerFactory {
     private static TorqCompilerBundled compileWorkspace() throws Exception {
         try {
             return TorqCompiler.create()
-                .setLoggingLevel(MessageLevel.TRACE)
+                .setLogger(ConsoleLogger.global())
                 .setWorkspace(List.of(StandardLibraryBroker.get(), NorthwindLibraryBroker.modulesBroker()))
                 .parse()
                 .collect()
@@ -57,8 +57,8 @@ public final class NorthwindHandlerFactory {
 
     private static Handler createApiHandlerAutomatic() throws Exception {
         TorqCompilerBundled bundled = compileWorkspace();
-        for (Message m : bundled.messages()) {
-            m.log(ConsoleLogger.SINGLETON);
+        for (Message message : bundled.messages()) {
+            Logger.log(message, ConsoleLogger.global());
         }
         StaticApiRouterBuilder routerBuilder = ApiRouter.staticBuilder();
         for (CompiledApiHandler handler : bundled.apiHandlers().values()) {

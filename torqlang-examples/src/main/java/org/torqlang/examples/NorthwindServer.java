@@ -8,15 +8,14 @@
 package org.torqlang.examples;
 
 import org.torqlang.local.ActorSystem;
+import org.torqlang.local.ConsoleLogger;
 import org.torqlang.server.EchoHandler;
 import org.torqlang.server.LocalServer;
 import org.torqlang.server.ServerProps;
-import org.torqlang.util.ConsoleLogger;
 import org.torqlang.util.ErrorWithSourceSpan;
 import org.torqlang.util.GetArg;
 import org.torqlang.util.GetStackTrace;
-import org.torqlang.util.LoggerTools;
-import org.torqlang.util.MessageLevel;
+import org.torqlang.util.LoggerLevel;
 
 import java.util.Arrays;
 import java.util.List;
@@ -63,11 +62,11 @@ public final class NorthwindServer {
 //        DebuggerSetting.set(new DefaultDebugger());
 //        DebuggerSetting.get().addRecognizer((actorRef -> actorRef.address().path().equals("customers")));
 
-        LoggerTools.setLoggingLevel(MessageLevel.TRACE);
+        ConsoleLogger.global().setThreshold(LoggerLevel.INFO);
 
-        ConsoleLogger.SINGLETON.info("Process ID: " + ProcessHandle.current().pid());
-        ConsoleLogger.SINGLETON.info("System executor: " + ActorSystem.defaultExecutor());
-        ConsoleLogger.SINGLETON.info("NorthwindDb executor: " + NorthwindDbMod.singleton().northwindDbExecutor());
+        ConsoleLogger.global().info("Process ID: " + ProcessHandle.current().pid());
+        ConsoleLogger.global().info("System executor: " + ActorSystem.defaultExecutor());
+        ConsoleLogger.global().info("NorthwindDb executor: " + NorthwindDbMod.singleton().northwindDbExecutor());
 
         List<String> argsList = Arrays.asList(args);
 
@@ -76,7 +75,7 @@ public final class NorthwindServer {
             resourcesRoot = System.getProperty("user.home") + "/.torq/resources";
         }
         ServerProps.put(RESOURCES_PROP, resourcesRoot);
-        ConsoleLogger.SINGLETON.info("Resources root " + RESOURCES_PROP + ": " + resourcesRoot);
+        ConsoleLogger.global().info("Resources root " + RESOURCES_PROP + ": " + resourcesRoot);
 
         LocalServer server = LocalServer.builder()
             .setPort(8080)
